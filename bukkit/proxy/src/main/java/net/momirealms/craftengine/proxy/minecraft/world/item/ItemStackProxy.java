@@ -57,8 +57,10 @@ public interface ItemStackProxy extends DataComponentHolderProxy, ItemInstancePr
     @MethodInvoker(name = "setCount")
     void setCount(Object target, int count);
 
-    @MethodInvoker(name = "getBukkitStack", activeIf = "has_patch=paper")
-    ItemStack getBukkitStack(Object target);
+    @MethodInvoker(name = "getBukkitStack", activeIf = "has_patch=paper && max_version=26.2")
+    default ItemStack getBukkitStack(Object target) {
+        return net.momirealms.craftengine.proxy.bukkit.craftbukkit.inventory.CraftItemStackProxy.INSTANCE.asCraftMirror(target);
+    }
 
     @MethodInvoker(name = "copyWithCount")
     Object copyWithCount(Object target, int count);
@@ -135,9 +137,12 @@ public interface ItemStackProxy extends DataComponentHolderProxy, ItemInstancePr
     @MethodInvoker(name = "isSameItemSameTags", isStatic = true, activeIf = "max_version=1.20.4")
     boolean isSameItemSameTags(@Type(clazz = ItemStackProxy.class) Object stack, @Type(clazz = ItemStackProxy.class) Object otherStack);
 
-    @MethodInvoker(name = "isSameItemSameComponents", isStatic = true, activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = {"isSameItemSameComponents", "isSameItemSameTags"}, isStatic = true)
     boolean isSameItemSameComponents(@Type(clazz = ItemStackProxy.class) Object stack, @Type(clazz = ItemStackProxy.class) Object otherStack);
 
     @MethodInvoker(name = "isValidRepairItem", activeIf = "min_version=1.21.2")
     boolean isValidRepairItem(Object target, @Type(clazz = ItemStackProxy.class) Object repairItem);
+
+    @MethodInvoker(name = "hashItemAndComponents", activeIf = "min_version=1.20.5", isStatic = true)
+    int hashItemAndComponents(@Type(clazz = ItemStackProxy.class) Object target);
 }

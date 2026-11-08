@@ -33,10 +33,7 @@ import net.momirealms.craftengine.core.plugin.context.EventTrigger;
 import net.momirealms.craftengine.core.plugin.context.PlayerOptionalContext;
 import net.momirealms.craftengine.core.plugin.context.function.Function;
 import net.momirealms.craftengine.core.plugin.context.parameter.DirectContextParameters;
-import net.momirealms.craftengine.core.util.Cancellable;
-import net.momirealms.craftengine.core.util.Direction;
-import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.util.VersionHelper;
+import net.momirealms.craftengine.core.util.*;
 import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
@@ -188,7 +185,7 @@ public class BlockItemBehavior extends ItemBehavior implements BlockItem {
                             .withParameter(DirectContextParameters.POSITION, position)
                             .withParameter(DirectContextParameters.EVENT, dummy)
                             .withParameter(DirectContextParameters.HAND, context.getHand())
-                            .withParameter(DirectContextParameters.ITEM_IN_HAND, context.getItem())
+                            .withOptionalParameter(DirectContextParameters.ITEM_IN_HAND, ItemUtils.emptyToNull(context.getItem()))
                             .build()
             ), functions);
             if (dummy.isCancelled()) {

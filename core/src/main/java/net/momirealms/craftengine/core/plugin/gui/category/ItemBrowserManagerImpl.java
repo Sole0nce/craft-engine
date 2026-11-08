@@ -203,8 +203,8 @@ public final class ItemBrowserManagerImpl implements ItemBrowserManager {
                 this.plugin.logger().warn("Cannot find item " + it.icon() + " for category icon");
                 return null;
             }
-            item.customNameJson(AdventureHelper.componentToJsonElement(AdventureHelper.miniMessage().deserialize(it.displayName(), ItemBuildContext.EMPTY)));
-            item.loreComponent(it.displayLore().stream().map(lore -> AdventureHelper.miniMessage().deserialize(lore, ItemBuildContext.EMPTY)).toList());
+            item.customNameJson(AdventureHelper.componentToJsonElement(AdventureHelper.miniMessage().deserialize(it.displayName(), ItemBuildContext.empty())));
+            item.loreComponent(it.displayLore().stream().map(lore -> AdventureHelper.miniMessage().deserialize(lore, ItemBuildContext.empty())).toList());
             return new ItemWithAction(item, (element, click) -> {
                 click.cancel();
                 player.playSound(Constants.SOUND_CLICK_BUTTON);
@@ -296,12 +296,12 @@ public final class ItemBrowserManagerImpl implements ItemBrowserManager {
                     if (ItemUtils.isEmpty(item)) {
                         if (!subCategory.icon().equals(ItemKeys.AIR)) {
                             item = Objects.requireNonNull(Item.byId(ItemKeys.BARRIER, player));
-                            item.customNameJson(AdventureHelper.componentToJsonElement(AdventureHelper.miniMessage().deserialize(subCategory.displayName(), ItemBuildContext.EMPTY)));
-                            item.loreComponent(subCategory.displayLore().stream().map(lore -> AdventureHelper.miniMessage().deserialize(lore, ItemBuildContext.EMPTY)).toList());
+                            item.customNameJson(AdventureHelper.componentToJsonElement(AdventureHelper.miniMessage().deserialize(subCategory.displayName(), ItemBuildContext.empty())));
+                            item.loreComponent(subCategory.displayLore().stream().map(lore -> AdventureHelper.miniMessage().deserialize(lore, ItemBuildContext.empty())).toList());
                         }
                     } else {
-                        item.customNameJson(AdventureHelper.componentToJsonElement(AdventureHelper.miniMessage().deserialize(subCategory.displayName(), ItemBuildContext.EMPTY)));
-                        item.loreComponent(subCategory.displayLore().stream().map(lore -> AdventureHelper.miniMessage().deserialize(lore, ItemBuildContext.EMPTY)).toList());
+                        item.customNameJson(AdventureHelper.componentToJsonElement(AdventureHelper.miniMessage().deserialize(subCategory.displayName(), ItemBuildContext.empty())));
+                        item.loreComponent(subCategory.displayLore().stream().map(lore -> AdventureHelper.miniMessage().deserialize(lore, ItemBuildContext.empty())).toList());
                     }
                 }
                 return new ItemWithAction(item, (element, click) -> {
@@ -482,7 +482,7 @@ public final class ItemBrowserManagerImpl implements ItemBrowserManager {
         List<Item> containers = new ArrayList<>();
         net.momirealms.craftengine.core.item.recipe.Ingredient container = recipe.container();
         for (UniqueKey in : container.items()) {
-            containers.add(ingredient.applyPredicateLooks(Item.byId(in.key(), player)).count(container.count));
+            containers.add(container.applyPredicateLooks(Item.byId(in.key(), player)).count(container.count));
         }
 
         GuiLayout layout = new GuiLayout(
@@ -493,10 +493,10 @@ public final class ItemBrowserManagerImpl implements ItemBrowserManager {
                 "     ^   ",
                 " <  =  > "
         )
-        .addIngredient('X', GuiElement.constant(Item.byId(result, player).count(recipe.result().count()), (e, c) -> {
+        .addIngredient('X', GuiElement.constant(recipe.result(ItemBuildContext.of(player)).count(recipe.result().count()), (e, c) -> {
             c.cancel();
             if (MIDDLE_CLICK.contains(c.type()) && player.isCreativeMode() && player.hasPermission(GET_ITEM_PERMISSION) && c.itemOnCursor() == null) {
-                Item item = Item.byId(result, player);
+                Item item = recipe.result(ItemBuildContext.of(player));
                 item.count(item.maxStackSize());
                 c.setItemOnCursor(item);
                 return;
@@ -523,9 +523,9 @@ public final class ItemBrowserManagerImpl implements ItemBrowserManager {
             c.cancel();
             player.playSound(Constants.SOUND_PICK_ITEM);
             if (LEFT_CLICK.contains(c.type())) {
-                player.giveItem(Item.byId(result, player));
+                player.giveItem(recipe.result(ItemBuildContext.of(player)));
             } else if (RIGHT_CLICK.contains(c.type())) {
-                Item item = Item.byId(result, player);
+                Item item = recipe.result(ItemBuildContext.of(player));
                 player.giveItem(item.count(item.maxStackSize()));
             }
         }) : GuiElement.EMPTY)

@@ -33,7 +33,8 @@ public final class PaperItemEventListener implements Listener {
         }
     }
 
-    // 自定义堆肥改了
+    // 自定义堆肥改了 26.3
+    @SuppressWarnings("removal")
     @EventHandler(ignoreCancelled = true)
     public void onCompost(CompostItemEvent event) {
         ItemStack itemToCompost = event.getItem();
