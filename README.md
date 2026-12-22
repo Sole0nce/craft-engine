@@ -8,7 +8,7 @@ CraftEngine is a Minecraft server plugin for creating custom items, blocks, furn
 
 ## Requirements
 
-- Paper, Folia, or a compatible fork running a supported Minecraft version from 1.20 through 26.3.
+- Paper, Folia, or a compatible fork running a supported Minecraft version from 1.20 through 26.4.1.
 - JDK 21 or later. Use the Java version required by your Minecraft server.
 
 ## Installation
@@ -27,8 +27,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("net.momirealms:craft-engine-core:26.11")
-    compileOnly("net.momirealms:craft-engine-bukkit:26.11")
+    compileOnly("net.momirealms:craft-engine-core:26.12")
+    compileOnly("net.momirealms:craft-engine-bukkit:26.12")
 }
 ```
 
@@ -36,7 +36,7 @@ If your plugin accesses Minecraft internals (NMS) through CraftEngine, add the o
 
 ```kotlin
 dependencies {
-    compileOnly("net.momirealms:craft-engine-bukkit-proxy:26.11")
+    compileOnly("net.momirealms:craft-engine-bukkit-proxy:26.12")
 }
 ```
 
